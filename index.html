@@ -14,7 +14,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="style.css" />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
 </head>
 
 <body>
@@ -26,8 +26,8 @@
         <header class="site-header">
             <div class="container nav-wrap">
                 <a href="#home" class="brand" aria-label="Jerin home">
-                    <span class="brand-mark">J.S.B</span>
-                    <span class="brand-text">Jerin S.B</span>
+                    <span class="brand-mark">J.S.V</span>
+                    <span class="brand-text">Jerin S.V</span>
                 </a>
 
                 <nav class="main-nav" aria-label="Main navigation">
@@ -39,7 +39,7 @@
                 </nav>
 
                 <a href="#contact" class="btn btn-primary nav-cta">Let's Talk</a>
-                <button class="menu-toggle" aria-label="Open navigation menu">
+                <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -50,11 +50,11 @@
         <aside class="profile-sidebar" aria-label="Profile">
             <div class="profile-card">
                 <div class="profile-image">
-                    <img class="profile-photo" src="./jerinImage_1.webp" alt="Portrait of Jerin" />
+                    <img class="profile-photo" src="./images/jerinImage_1.webp" alt="Portrait of Jerin" />
                 </div>
                 <div class="profile-info">
-                    <p class="small-label">Available for freelance</p>
-                    <h3>Jerin S.B</h3>
+
+                    <h3>Jerin S.V</h3>
                     <p class="small-label">
                         <i class="fa fa-copyright" aria-hidden="true"></i>
                         2018 Jerin. All Rights Reserved
@@ -64,19 +64,18 @@
             </div>
         </aside>
 
-        <main class="">
+        <main>
             <section id="home" class="hero section">
                 <div class="container hero-grid">
                     <div class="hero-copy">
-                        <p class="eyebrow">Creative UI/UX Designer & Developer</p>
+                        <p class="eyebrow">Turning Concepts into Creativity</p>
                         <h1>
                             I design digital experiences that feel<br />
                             <span>modern, human, and memorable.</span>
                         </h1>
                         <p class="hero-text">
-                            I help brands, startups, and founders turn bold ideas into polished,
-                            high-converting products through design strategy, user-focused UI,
-                            and clean front-end execution.
+                            I'm a Graphic & Brand Designer passionate about transforming ideas into meaningful visual
+                            experiences through creative thinking, strategic design, and compelling storytelling.
                         </p>
 
                         <div class="hero-actions">
@@ -245,52 +244,55 @@
                 </div>
             </section>
 
-            <section id="work" class="section section-alt">
+            <section id="work" class="projects-section section section-alt">
                 <div class="container">
-                    <div class="section-heading split">
-                        <div>
-                            <p class="eyebrow">Selected Work</p>
-                            <h2>Recent projects crafted with strategy and attention to detail.</h2>
-                        </div>
-                        <a href="#contact" class="text-link">Book a project</a>
+                    <div class="section-heading">
+                        <!-- <p class="subtitle">PORTFOLIO</p> -->
+                        <h2>My Projects</h2>
                     </div>
 
-                    <div class="projects-grid">
-                        <article class="project-card">
-                            <div class="project-image image-one"></div>
-                            <div class="project-body">
-                                <span class="tag">SaaS</span>
-                                <h3>PulseFlow analytics dashboard</h3>
+                    <div id="mainView" class="main-view">
+                        <div class="project-card" id="socialCard" role="button" tabindex="0"
+                            aria-label="Open social media design collection">
+                            <!-- <div class="project-number">01</div> -->
+                            <div class="project-icon">✦</div>
+                            <div class="project-info">
+                                <p class="project-category">DESIGN COLLECTION</p>
+                                <h2>Social Media</h2>
                                 <p>
-                                    Built a clean analytics platform to simplify reporting, tracking,
-                                    and internal performance visibility.
+                                    Explore my social media designs, posts,
+                                    creative concepts and branding works.
                                 </p>
                             </div>
-                        </article>
+                            <div class="project-footer">
+                                <span>Browse all case studies...</span>
+                                <span class="arrow"><i class="fa-solid fa-circle-arrow-right fa-wag fa-lg"></i></span>
+                            </div>
+                        </div>
+                    </div>
 
-                        <article class="project-card">
-                            <div class="project-image image-two"></div>
-                            <div class="project-body">
-                                <span class="tag">E-commerce</span>
-                                <h3>Luma Studio storefront</h3>
-                                <p>
-                                    Redesigned a fashion brand store experience to improve browsing,
-                                    trust, and conversion across mobile and desktop.
-                                </p>
-                            </div>
-                        </article>
+                    <div id="brandView" class="gallery-view hidden">
+                        <button class="back-button" id="backToProjects" type="button">
+                            ← Back to Projects
+                        </button>
+                        <div class="gallery-heading">
+                            <p class="subtitle">SOCIAL MEDIA</p>
+                            <h2>Brands</h2>
+                            <p>Select a brand to explore its designs.</p>
+                        </div>
+                        <div class="brand-grid" id="brandGrid"></div>
+                    </div>
 
-                        <article class="project-card">
-                            <div class="project-image image-three"></div>
-                            <div class="project-body">
-                                <span class="tag">Startup</span>
-                                <h3>Northstar landing page</h3>
-                                <p>
-                                    Crafted a high-converting landing page system for a product-led
-                                    startup positioning and launch campaign.
-                                </p>
-                            </div>
-                        </article>
+                    <div id="imageView" class="gallery-view hidden">
+                        <button class="back-button" id="backToBrands" type="button">
+                            ← Back to Brands
+                        </button>
+                        <div class="gallery-heading">
+                            <p class="subtitle" id="brandSubtitle"></p>
+                            <h2 id="brandTitle"></h2>
+                            <p>Selected creative works</p>
+                        </div>
+                        <div class="image-grid" id="imageGrid"></div>
                     </div>
                 </div>
             </section>
