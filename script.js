@@ -32,43 +32,176 @@ const backToBrands = document.getElementById("backToBrands");
 const brandTitle = document.getElementById("brandTitle");
 const brandSubtitle = document.getElementById("brandSubtitle");
 
-// 13 Social Media Brands
+// Brand folders and their artwork
 const brands = [
-  { name: "Maqure", slug: "images/brandImages/pexels001.jpg", color: "E4405F" },
-  { name: "Pureplate", slug: "images/brandImages/pexels-ali-soheil-2154370577-38572963.jpg", color: "1877F2" },
-  { name: "French Cakes", slug: "images/brandImages/pexels-avery-arwood-713708816-19489829.jpg", color: "FF0000" },
-  { name: "Ishkhan Aviation", slug: "images/brandImages/pexels-caio-mantovani-97605853-40134485.jpg", color: "0A66C2" },
-  { name: "Nilavara", slug: "images/brandImages/pexels-gabriel-franco-2165766252-41049092.jpg", color: "FFFFFF" },
-  { name: "MAJ Hospital", slug: "images/brandImages/pexels-ken-cheatham-1149801429-40767625 (1).jpg", color: "FFFFFF" },
-  { name: "Bombay Wala Kulfi", slug: "images/brandImages/pexels-ken-cheatham-1149801429-40767625.jpg", color: "BD081C" },
-  { name: "Beauty Gods", slug: "images/brandImages/pexels-lexi-lauwers-1431940-39401533.jpg", color: "FFFC00" },
-  { name: "Emerald Isle Resort", slug: "images/brandImages/pexels-mihaela-joe-2165256436-40949371.jpg", color: "25D366" },
-  { name: "Inkomax", slug: "images/brandImages/pexels-sanynjez-gao-2161888371-40003122.jpg", color: "26A5E4" },
-  { name: "Manwood", slug: "images/brandImages/pexels-stefany-guedes-2165074865-40595636 (1).jpg", color: "1DB954" },
-  { name: "Brokker.in", slug: "images/brandImages/pexels-stefany-guedes-2165074865-40595636 (2).jpg", color: "1769FF" },
-  { name: "Delago", slug: "images/brandImages/pexels-vikkirillova-9166151.jpg", color: "EA4C89" }
+  {
+    name: "Maqure",
+    folder: "maqureImage",
+    cover: "Maqure Angele Divino  perfume Carousel.png"
+  },
+  {
+    name: "Pureplate",
+    folder: "pureplate",
+    cover: "product poster pure plate.png"
+  },
+  {
+    name: "French Cakes",
+    folder: "frenchCakes",
+    cover: "french cakes choux pastry.png"
+  },
+  {
+    name: "Ishkhan Aviation",
+    folder: "ishkhanAviation",
+    cover: "Get into the vr Experience in aviation.png"
+  },
+  {
+    name: "Nilavara",
+    folder: "nilavara",
+    cover: "nilavara chicken.png"
+  },
+  {
+    name: "MAJ Hospital",
+    folder: "majHospital",
+    cover: "MAJ Hospital Ad 1.png"
+  },
+  {
+    name: "Beauty Gods",
+    folder: "beautyGods",
+    cover: "beauty gods 22 may poster.jpg"
+  },
+  {
+    name: "Emerald Isle Resort",
+    folder: "emeraldIsleResort",
+    cover: "emerald logo.png"
+  },
+  {
+    name: "Inkomax",
+    folder: "inkoMax",
+    cover: "Inkomax Poster- Turn your free time into income time.png"
+  },
+  {
+    name: "Brokker.in",
+    folder: "broker-in",
+    cover: "broker.in poster.png"
+  },
+  {
+    name: "Delago",
+    folder: "delago",
+    cover: "delago ad.png"
+  }
 ];
 
-//  images for the 7 cards
-const images = [
-  "photo-1490481651871-ab68de25d43d",
-  "photo-1515886657613-9f3515b0c78f",
-  "photo-1529139574466-a303027c1d8b",
-  "photo-1483985988355-763728e1935b",
-  "photo-1517841905240-472988babdf9",
-  "photo-1534528741775-53994a69daeb",
-  "photo-1524504388940-b1c1722653e1"
-];
+const brandFiles = {
+  maqureImage: [
+    "Maqure Angele Divino  perfume Carousel.png",
+    "Maqure senor superio perfume Carousel.png",
+    "aquadux ad 1.png",
+    "maqure divine supreno perfume Carousel.png",
+    "maqure perfume carousel vanila.png",
+    "maqure red perfume carousel.png",
+    "midnight meridian maqure poster.png",
+    "uae national day maqure.png"
+  ],
+  pureplate: [
+    "poster 2 pure plate.png",
+    "product poster pure plate.png",
+    "pure plate arab poster 04.png",
+    "pure plate poster 2.2.png",
+    "pureplate poster  5 (3.png",
+    "pureplate poster 4.png",
+    "pureplate poster 5 (2).png",
+    "pureplate poster 5.png"
+  ],
+  frenchCakes: [
+    "FC halloween poster 7.png",
+    "french cake halloween poster.png",
+    "french cakes choux pastry.png",
+    "halloween FC 2.png",
+    "halloween fc2.2.png"
+  ],
+  ishkhanAviation: [
+    "Get into the vr Experience in aviation.png",
+    "air hostess ad 1.png",
+    "air hostess ad 2.png",
+    "air hostess ad 3.png",
+    "air hostess ad 4.png",
+    "air hostess ad 5.png",
+    "air hostess ad 6.png",
+    "air hostess ad 7.png",
+    "air hostess ad 8.png",
+    "air hostess ad 9.png",
+    "air hostess ad 10.png",
+    "air hostess ad 11.png",
+    "air hostess ad 12.png",
+    "airport management ad 1.png",
+    "airport management ad 2.png",
+    "aviation ad 1.png",
+    "aviation ad 2.png",
+    "aviation ad 3.png",
+    "aviation ad 4.png",
+    "aviation ad 5.png",
+    "degree aviation poster.png",
+    "scholarship poster.png",
+    "vr experience workshop eng.png"
+  ],
+  nilavara: [
+    "IMG-20260604-WA0099.jpg.jpeg",
+    "nilavara chicken.png",
+    "nilavara duck roast.png",
+    "nilavara fish.png"
+  ],
+  majHospital: [
+    "MAJ Hospital Ad 1.png",
+    "MAJ Hospital Ad 2.png",
+    "MAJ Hospital Ad 3.png",
+    "MAJ Hospital Ad 4.png",
+    "MAJ Hospital Ad 5.png"
+  ],
+  beautyGods: [
+    "Cleanse Deeply, Glow Naturally beautygods2.jpg",
+    "Light on Skin. Heavy on Hydration. beautygods.jpg",
+    "Soft Lips, Natural Shine beauty gods2.jpg",
+    "Your Night Cream Dream Team! beauty gods2.jpg",
+    "beauty gods 22 may poster.jpg",
+    "beauty gods combo poster.jpg",
+    "sun got you down beauty gods.jpg"
+  ],
+  emeraldIsleResort: [
+    "emerald Resort ad 2.png",
+    "emerald Resort ad 3.png",
+    "emerald Resort ad 4.png",
+    "emerald Resort ad.png",
+    "emerald logo.png"
+  ],
+  inkoMax: [
+    "Inkomax Poster- Turn your free time into income time.png",
+    "Qualities of a good trader  Inkomax.png",
+    "college mudangathe post size inkomax.png",
+    "colleginoppam part time inkomax.png",
+    "dropshipping poster.1.png",
+    "dussehra inkomax.png",
+    "forex ad poster inkomax.png",
+    "inkomax 04-05 posterC.png",
+    "inkomax dropshipping poster.png",
+    "inkomax freedom webinar3.png",
+    "inkomax onam carousel.png",
+    "inkomax onam post.png",
+    "ningal Trading Ad.png",
+    "nithin kamath story inkomax.png"
+  ],
+  "broker-in": [
+    "broker.in poster.png",
+    "brokker.in poster 2.png"
+  ],
+  delago: [
+    "delago ad 2.png",
+    "delago ad.png"
+  ]
+};
 
-const designTitles = [
-  "Creative Campaign",
-  "Brand Promotion",
-  "Social Media Post",
-  "Product Showcase",
-  "Lifestyle Design",
-  "Visual Story",
-  "Brand Concept"
-];
+function getBrandFiles(folder) {
+  return brandFiles[folder] || [];
+}
 
 function openSocialProject() {
   mainView.classList.add("hidden");
@@ -96,15 +229,12 @@ function displayBrands() {
     card.type = "button";
     card.className = "brand-card";
     card.style.animationDelay = `${index * 0.05}s`;
-    const logoSrc = brand.slug.startsWith("images/")
-      ? brand.slug
-      : `https://cdn.simpleicons.org/${brand.slug}/${brand.color}`;
-
     card.innerHTML = `
             <img
                 class="brand-logo"
-                src="${logoSrc}"
+                src="images/${brand.folder}/${encodeURIComponent(brand.cover)}"
                 alt="${brand.name} brand artwork"
+                loading="lazy"
             >
 
             <span class="brand-name">
@@ -121,7 +251,7 @@ function displayBrands() {
   });
 }
 
-// Display 7 images inside selected brand
+// Display the artwork inside the selected brand
 function displayImages(brand) {
   brandView.classList.add("hidden");
   imageView.classList.remove("hidden");
@@ -131,7 +261,10 @@ function displayImages(brand) {
 
   imageGrid.innerHTML = "";
 
-  images.forEach((image, index) => {
+  const brandFolder = `images/${brand.folder}`;
+  const brandFiles = getBrandFiles(brand.folder);
+
+  brandFiles.forEach((image, index) => {
     const card = document.createElement("div");
 
     card.className = "image-card";
@@ -139,12 +272,10 @@ function displayImages(brand) {
 
     card.innerHTML = `
             <img
-                src="https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=85"
-                alt="${brand.name} ${designTitles[index]}"
+                src="${brandFolder}/${encodeURIComponent(image)}"
+                alt="${brand.name} design ${index + 1}"
                 loading="lazy"
             >
-
-            <h3>${designTitles[index]}</h3>
         `;
 
     imageGrid.appendChild(card);
