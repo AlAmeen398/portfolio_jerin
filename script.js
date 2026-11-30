@@ -17,6 +17,58 @@ if (menuToggle && mainNav) {
   });
 }
 
+const metricCounters = document.querySelectorAll(".hero-metrics [data-count]");
+const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function animateMetricCounter(counter) {
+  const target = Number(counter.dataset.count);
+  const suffix = counter.dataset.suffix || "";
+
+  if (prefersReducedMotion || target <= 1) {
+    counter.textContent = `${target}${suffix}`;
+    return;
+  }
+
+  const duration = 1400;
+  let startTime;
+
+  function updateCounter(timestamp) {
+    if (startTime === undefined) {
+      startTime = timestamp;
+    }
+
+    const progress = Math.min((timestamp - startTime) / duration, 1);
+    const easedProgress = 1 - Math.pow(1 - progress, 3);
+    const currentValue = Math.round(1 + (target - 1) * easedProgress);
+
+    counter.textContent = `${progress === 1 ? target : currentValue}${suffix}`;
+
+    if (progress < 1) {
+      window.requestAnimationFrame(updateCounter);
+    }
+  }
+
+  window.requestAnimationFrame(updateCounter);
+}
+
+if ("IntersectionObserver" in window) {
+  const metricObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll("[data-count]").forEach(animateMetricCounter);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.25 });
+
+  const metrics = document.querySelector(".hero-metrics");
+  if (metrics && metricCounters.length) {
+    metricObserver.observe(metrics);
+  }
+} else {
+  metricCounters.forEach(animateMetricCounter);
+}
+
 const socialCard = document.getElementById("socialCard");
 
 const mainView = document.getElementById("mainView");
