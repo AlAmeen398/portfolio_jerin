@@ -27,7 +27,6 @@ html {
 }
 
 body {
-  min-width: 320px;
   margin: 0;
   color: var(--text);
   background:
@@ -396,7 +395,8 @@ main {
   margin-bottom: 22px;
   font-size: clamp(1.75rem, 2.6vw, 3rem);
   letter-spacing: -0.065em;
-  line-height: 1.02;
+  line-height: 1.2;
+  word-spacing: 0.09em;
 }
 
 .hero-copy h1 span {
@@ -535,6 +535,11 @@ main {
   color: #b7a4ff;
 }
 
+.about-resume {
+  justify-self: start;
+  margin-top: 28px;
+}
+
 .about-highlights {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -627,9 +632,12 @@ main {
 .main-view {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
-#socialCard {
+#socialCard,
+#brandingsCard,
+#brandingAssetsCard {
   position: relative;
   display: flex;
   min-height: 340px;
@@ -647,10 +655,39 @@ main {
   transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
 }
 
-#socialCard:hover {
+#socialCard:hover,
+#brandingsCard:hover,
+#brandingAssetsCard:hover {
   transform: translateY(-4px);
   border-color: rgba(142, 240, 212, 0.4);
   box-shadow: var(--shadow);
+}
+
+.branding-card {
+  min-height: 340px;
+}
+
+.branding-card .project-info {
+  padding-block: 0 20px;
+}
+
+.branding-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin: auto 0 24px;
+}
+
+.branding-thumbnails img {
+  width: 100%;
+  aspect-ratio: 1.7;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  object-fit: contain;
+  box-shadow: 0 10px 24px rgba(3, 7, 18, 0.28);
 }
 
 .project-number,
@@ -670,7 +707,7 @@ main {
   transition: transform 250ms ease;
 }
 
-#socialCard:hover .project-icon {
+.project-card:hover .project-icon {
   transform: rotate(45deg) scale(1.08);
 }
 
@@ -711,7 +748,7 @@ main {
   transition: transform 180ms ease;
 }
 
-#socialCard:hover .arrow {
+.project-card:hover .arrow {
   transform: translate(4px, -4px);
 }
 
@@ -822,13 +859,8 @@ main {
   z-index: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   inset: 0;
-  transition: transform 250ms ease;
-}
-
-.brand-card:hover .brand-logo {
-  transform: scale(1.05);
 }
 
 .brand-name {
@@ -880,14 +912,19 @@ main {
 }
 
 .image-card img {
+  display: block;
   width: 100%;
+  max-width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
-  transition: transform 250ms ease;
+  object-fit: contain;
 }
 
-.image-card:hover img {
-  transform: scale(1.035);
+.transparent-artwork {
+  background-color: #fff;
+}
+
+.transparent-artwork.dark-artwork-background {
+  background-color: #000;
 }
 
 .image-card h3 {
@@ -975,6 +1012,134 @@ main {
   object-fit: contain;
 }
 
+.image-detail-pdf {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: var(--panel-strong);
+}
+
+.image-detail-pdf.hidden {
+  display: none;
+}
+
+.pdf-reader {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  background: #45494e;
+}
+
+.pdf-reader.hidden,
+.pdf-reader-status.hidden {
+  display: none;
+}
+
+.pdf-reader-toolbar {
+  display: flex;
+  min-height: 48px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 6px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: #25282c;
+}
+
+.pdf-zoom-controls,
+.pdf-page-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pdf-zoom-controls button {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  background: #363a3f;
+  color: #fff;
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.pdf-zoom-level,
+#pdfZoomLevel {
+  min-width: 46px;
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.pdf-page-control {
+  color: #fff;
+  font-size: 0.85rem;
+}
+
+.pdf-page-control input {
+  width: 58px;
+  height: 32px;
+  padding: 4px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 5px;
+  background: #363a3f;
+  color: #fff;
+  font: inherit;
+  text-align: center;
+}
+
+.pdf-page-control input::-webkit-inner-spin-button,
+.pdf-page-control input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.pdf-page-container {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  overflow: auto;
+  padding: 16px;
+  background: #45494e;
+  overscroll-behavior: contain;
+}
+
+.pdf-page-container:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.pdf-reader-page {
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.pdf-reader-page canvas {
+  display: block;
+  max-width: none;
+}
+
+.pdf-reader-status {
+  margin: 0;
+  padding: 10px 14px;
+  background: #25282c;
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
 .image-detail-copy {
   align-self: center;
   padding: clamp(24px, 4vw, 42px);
@@ -988,6 +1153,35 @@ main {
 
 .image-detail-copy p:last-child {
   margin-bottom: 0;
+}
+
+.image-detail.pdf-reading-view {
+  width: min(1200px, calc(100% - 24px));
+  height: min(90vh, 960px);
+  max-height: calc(100% - 24px);
+  padding-top: 56px;
+}
+
+.image-detail.pdf-reading-view .image-detail-content {
+  display: block;
+  height: 100%;
+  min-height: 0;
+}
+
+.image-detail.pdf-reading-view .image-detail-media {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+.image-detail.pdf-reading-view .image-detail-copy {
+  display: none;
+}
+
+.image-detail.pdf-reading-view .pdf-reader,
+.image-detail.pdf-reading-view .image-detail-pdf {
+  height: 100%;
 }
 
 .image-detail-close {
@@ -1114,6 +1308,13 @@ main {
   }
 }
 
+@media (min-width: 1201px) {
+  .main-view {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
 @media (min-width: 961px) and (max-width: 1100px) {
   .hero-copy {
     max-width: 760px;
@@ -1125,6 +1326,10 @@ main {
       "actions"
       "metrics";
     row-gap: 0;
+  }
+
+  .brand-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero-metrics {
@@ -1299,6 +1504,34 @@ main {
     max-height: 58vh;
   }
 
+  .image-detail-pdf {
+    height: min(58vh, 500px);
+  }
+
+  .pdf-reader-toolbar {
+    justify-content: space-between;
+    gap: 8px;
+    padding-inline: 8px;
+  }
+
+  .pdf-zoom-controls,
+  .pdf-page-control {
+    gap: 6px;
+  }
+
+  .pdf-zoom-controls button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .pdf-page-control > span:first-child {
+    display: none;
+  }
+
+  .pdf-page-control input {
+    width: 48px;
+  }
+
   .image-detail-copy {
     padding: 24px;
   }
@@ -1359,6 +1592,14 @@ main {
   #socialCard {
     min-height: 320px;
     padding: 24px;
+  }
+
+  .branding-thumbnails {
+    gap: 8px;
+  }
+
+  .branding-thumbnails img {
+    border-radius: 10px;
   }
 
   .project-icon {

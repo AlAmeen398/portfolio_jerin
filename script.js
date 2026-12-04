@@ -103,13 +103,19 @@ if ("IntersectionObserver" in window) {
 }
 
 const socialCard = document.getElementById("socialCard");
+const brandingsCard = document.getElementById("brandingsCard");
+const brandingAssetsCard = document.getElementById("brandingAssetsCard");
 
 const mainView = document.getElementById("mainView");
 const brandView = document.getElementById("brandView");
 const imageView = document.getElementById("imageView");
+const brandingView = document.getElementById("brandingView");
+const brandingAssetsView = document.getElementById("brandingAssetsView");
 
 const brandGrid = document.getElementById("brandGrid");
 const imageGrid = document.getElementById("imageGrid");
+const brandingGrid = document.getElementById("brandingGrid");
+const brandingAssetsGrid = document.getElementById("brandingAssetsGrid");
 
 const backToProjectsButtons = document.querySelectorAll(".back-to-projects");
 const backToBrandsButtons = document.querySelectorAll(".back-to-brands");
@@ -118,16 +124,42 @@ const brandTitle = document.getElementById("brandTitle");
 const brandSubtitle = document.getElementById("brandSubtitle");
 const imageDetail = document.getElementById("imageDetail");
 const imageDetailImage = document.getElementById("imageDetailImage");
+const imageDetailPdf = document.getElementById("imageDetailPdf");
+const pdfReader = document.getElementById("pdfReader");
+const pdfPageContainer = document.getElementById("pdfPageContainer");
+const pdfReaderStatus = document.getElementById("pdfReaderStatus");
+const pdfZoomOut = document.getElementById("pdfZoomOut");
+const pdfZoomIn = document.getElementById("pdfZoomIn");
+const pdfZoomLevel = document.getElementById("pdfZoomLevel");
+const pdfCurrentPage = document.getElementById("pdfCurrentPage");
+const pdfPageCount = document.getElementById("pdfPageCount");
 const imageDetailBrand = document.getElementById("imageDetailBrand");
 const imageDetailTitle = document.getElementById("imageDetailTitle");
 const imageDetailDescription = document.getElementById("imageDetailDescription");
 const closeImageDetail = document.getElementById("closeImageDetail");
 const previousImage = document.getElementById("previousImage");
 const nextImage = document.getElementById("nextImage");
+const transparentArtwork = new Set([
+  "kanachur/2kanachur photo frame  6x5 ft.png",
+  "kanachur/3 kanachur photo frame 6x5.png",
+  "brandingThumbnail/breanz logo black (1).png",
+  "brandingThumbnail/breanz secondary logo (1).png",
+  "brandingThumbnail/breanz white logo (1).png",
+  "brandingThumbnail/gallivant goa-03 (1).png"
+]);
 let imageDetailScrollPosition = { x: 0, y: 0 };
 let activeBrand = null;
 let activeBrandImages = [];
 let activeImageIndex = 0;
+let selectedBrandFolder = null;
+let pdfJsPromise = null;
+let activePdfDocument = null;
+let pdfPageObserver = null;
+let pdfPageElements = [];
+let pdfRenderTasks = new Map();
+let pdfZoomScale = 1;
+let pdfLoadId = 0;
+let pdfRenderVersion = 0;
 
 // Brand folders and their artwork
 const brands = [
@@ -262,7 +294,6 @@ const brandFiles = {
   maqureImage: [
     "Maqure Angele Divino  perfume Carousel.png",
     "Maqure senor superio perfume Carousel.png",
-    "maqure red perfume carousel1.png",
     "maqure divine supreno perfume Carousel.png",
     "maqure perfume carousel vanila.png",
     "maqure red perfume carousel.png",
@@ -471,6 +502,92 @@ const brandFiles = {
   ]
 };
 
+const brandingWorks = [
+  { name: "Emerald Isle Resort", folder: "emeraldIsleResort", image: "emerald logo.png" },
+  { name: "Veeto", folder: "veeto", image: "veeto logo.png" },
+  ...[
+    "Does Stock Market Guarantee Profit  inkomax thumbnail.png",
+    "Inkomax  Stop guessing which prop firm to choose!   thumb_.png",
+    "THUMBNAIL ARE U STILL  CONFUSED.png",
+    "abikka thumbnail.png",
+    "anandhu november thumbnail.png",
+    "anandhu nw thumbnail.png",
+    "brain vs mind.png",
+    "campus diaries thumb.png",
+    "chef sujatha thumbnail.png",
+    "choux pastry thumbnail3.png",
+    "elvora thumbnail_.png",
+    "ente learn  thumbnail How to Choose the Right AI Course for YOU!.png",
+    "ente learn  thumbnail Struggling to learn ai.png",
+    "french cake cancake thumbnail.png",
+    "hayrrrr.png",
+    "ibrahim kutty video thumbnail.png",
+    "inkomax CPI thumbnail.png",
+    "inkomax thumbnail Thinking about starting your trading journey__.png",
+    "kanachur ayurvedha dept thumbnail.png",
+    "metafora rocked santa shocked.png",
+    "pureplate thumbnail.png",
+    "pureplate thumbnail2.png",
+    "risks of carelessness thumb psd.png",
+    "seo vs sem 2.png",
+    "seo vs sem.png",
+    "smart q thumbnail.png",
+    "they are coming thumbnail.png",
+    "thumbnail  germany workshop.png",
+    "thumbnail aim of inkomax.png",
+    "thumbnail podcast 1.jpg",
+    "thumbnail sumayya mernstack.png",
+    "thumbnail youtube anandhu.png",
+    "walk with chef campus diaries.png",
+    "what is data science.png",
+    "yt thumb pink3.png"
+  ].map((image) => ({ name: getImageTitle(image), folder: "../brandings", image }))
+];
+
+const brandingAssets = [
+  { type: "image", name: "Aster Logo", folder: "../brandingThumbnail", image: "aster logo (1).png" },
+  { type: "image", name: "Breanz Logo Black", folder: "../brandingThumbnail", image: "breanz logo black (1).png" },
+  { type: "image", name: "Breanz Secondary Logo", folder: "../brandingThumbnail", image: "breanz secondary logo (1).png" },
+  { type: "image", name: "Breanz White Logo", folder: "../brandingThumbnail", image: "breanz white logo (1).png" },
+  { type: "image", name: "Elvora Logo", folder: "../brandingThumbnail", image: "elvora logo-01 (1).png" },
+  { type: "image", name: "Gallivant Goa", folder: "../brandingThumbnail", image: "gallivant goa-03 (1).png" },
+  {
+    type: "pdf",
+    name: "Ajay Ravi Brandbook",
+    folder: "../brandingThumbnail",
+    file: "Ajay ravi brandbook (1).pdf",
+    cover: "ajay-ravi-brandbook.png"
+  },
+  {
+    type: "pdf",
+    name: "AM Portfolio",
+    folder: "../brandingThumbnail",
+    file: "am portfolio (1).pdf",
+    cover: "am-portfolio.png"
+  },
+  {
+    type: "pdf",
+    name: "Breanz Brand Guideline",
+    folder: "../brandingThumbnail",
+    file: "breanz brand guideline (1).pdf",
+    cover: "breanz-brand-guideline.png"
+  },
+  {
+    type: "pdf",
+    name: "Elvora Mockup",
+    folder: "../brandingThumbnail",
+    file: "elvora mockup  (1).pdf",
+    cover: "elvora-mockup.png"
+  },
+  {
+    type: "pdf",
+    name: "French Cake New Portfolio",
+    folder: "../brandingThumbnail",
+    file: "french cake new portfolio (1).pdf",
+    cover: "french-cake-new-portfolio.png"
+  }
+];
+
 function getBrandFiles(folder) {
   return brandFiles[folder] || [];
 }
@@ -484,15 +601,374 @@ function getImageTitle(filename) {
     .replace(/\b[a-z]/g, (character) => character.toUpperCase());
 }
 
-function updateImageDetail() {
-  const image = activeBrandImages[activeImageIndex];
-  const title = getImageTitle(image);
+function focusAndScroll(element) {
+  if (!element) {
+    return;
+  }
 
-  imageDetailImage.src = `images/${activeBrand.folder}/${encodeURIComponent(image)}`;
-  imageDetailImage.alt = `${activeBrand.name}: ${title}`;
-  imageDetailBrand.textContent = activeBrand.name;
+  element.focus({ preventScroll: true });
+  element.scrollIntoView({
+    behavior: prefersReducedMotion ? "instant" : "smooth",
+    block: "center"
+  });
+}
+
+function markTransparentArtwork(image, folder, filename) {
+  const normalizedFolder = folder.replace(/^\.\.\//, "");
+
+  if (transparentArtwork.has(`${normalizedFolder}/${filename}`)) {
+    image.classList.add("transparent-artwork");
+
+    if (filename === "breanz white logo (1).png") {
+      image.classList.add("dark-artwork-background");
+    }
+  }
+}
+
+function loadPdfJs() {
+  if (!pdfJsPromise) {
+    const pdfJsBase = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build";
+
+    pdfJsPromise = import(`${pdfJsBase}/pdf.min.mjs`)
+      .then((pdfjs) => {
+        pdfjs.GlobalWorkerOptions.workerSrc = `${pdfJsBase}/pdf.worker.min.mjs`;
+        return pdfjs;
+      })
+      .catch((error) => {
+        pdfJsPromise = null;
+        throw error;
+      });
+  }
+
+  return pdfJsPromise;
+}
+
+function clearPdfReader() {
+  pdfLoadId += 1;
+  pdfRenderVersion += 1;
+
+  if (pdfPageObserver) {
+    pdfPageObserver.disconnect();
+    pdfPageObserver = null;
+  }
+
+  pdfRenderTasks.forEach((task) => task.cancel());
+  pdfRenderTasks.clear();
+  pdfPageElements = [];
+  pdfPageContainer.replaceChildren();
+  pdfReaderStatus.classList.add("hidden");
+  pdfReaderStatus.textContent = "";
+  pdfPageCount.textContent = "0";
+  pdfCurrentPage.value = "1";
+  pdfCurrentPage.max = "1";
+  pdfZoomScale = 1;
+  pdfZoomLevel.textContent = "100%";
+
+  if (activePdfDocument) {
+    const documentToDestroy = activePdfDocument;
+    activePdfDocument = null;
+    documentToDestroy.destroy().catch((error) => {
+      console.error("Unable to release the PDF document", error);
+    });
+  }
+}
+
+function resizePdfPageElement(pageElement) {
+  const width = Number(pageElement.dataset.pageWidth);
+  const height = Number(pageElement.dataset.pageHeight);
+
+  pageElement.style.width = `${width * pdfZoomScale}px`;
+  pageElement.style.height = `${height * pdfZoomScale}px`;
+  pageElement.dataset.rendering = "";
+  pageElement.replaceChildren();
+}
+
+function observePdfPages() {
+  if (pdfPageObserver) {
+    pdfPageObserver.disconnect();
+  }
+
+  pdfPageObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const pageNumber = Number(entry.target.dataset.pageNumber);
+
+      if (entry.isIntersecting) {
+        renderPdfPage(entry.target);
+        return;
+      }
+
+      const task = pdfRenderTasks.get(pageNumber);
+      if (task) {
+        task.cancel();
+        pdfRenderTasks.delete(pageNumber);
+      }
+
+      const canvas = entry.target.querySelector("canvas");
+      if (canvas) {
+        canvas.remove();
+      }
+    });
+  }, {
+    root: pdfPageContainer,
+    rootMargin: "150% 0px"
+  });
+
+  pdfPageElements.forEach((pageElement) => pdfPageObserver.observe(pageElement));
+}
+
+async function renderPdfPage(pageElement) {
+  const pageNumber = Number(pageElement.dataset.pageNumber);
+
+  if (
+    !activePdfDocument
+    || pageElement.dataset.rendering === String(pdfRenderVersion)
+    || pageElement.querySelector("canvas")
+  ) {
+    return;
+  }
+
+  const renderVersion = pdfRenderVersion;
+  pageElement.dataset.rendering = String(renderVersion);
+  const documentToRender = activePdfDocument;
+  let page;
+  let task;
+
+  try {
+    page = await documentToRender.getPage(pageNumber);
+
+    if (renderVersion !== pdfRenderVersion || !pageElement.isConnected) {
+      return;
+    }
+
+    const viewport = page.getViewport({ scale: pdfZoomScale });
+    const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+    const canvas = document.createElement("canvas");
+    const context = canvas.getContext("2d", { alpha: false });
+
+    if (!context) {
+      throw new Error("Canvas rendering is unavailable.");
+    }
+
+    canvas.width = Math.floor(viewport.width * outputScale);
+    canvas.height = Math.floor(viewport.height * outputScale);
+    canvas.style.width = `${viewport.width}px`;
+    canvas.style.height = `${viewport.height}px`;
+
+    task = page.render({
+      canvasContext: context,
+      viewport,
+      transform: outputScale === 1 ? null : [outputScale, 0, 0, outputScale, 0, 0]
+    });
+    pdfRenderTasks.set(pageNumber, task);
+    await task.promise;
+
+    if (renderVersion === pdfRenderVersion && pageElement.isConnected) {
+      pageElement.appendChild(canvas);
+    }
+  } catch (error) {
+    if (
+      error.name !== "RenderingCancelledException"
+      && renderVersion === pdfRenderVersion
+    ) {
+      pdfReaderStatus.textContent = `Unable to render PDF page ${pageNumber}.`;
+      pdfReaderStatus.classList.remove("hidden");
+      console.error("PDF page rendering failed", error);
+    }
+  } finally {
+    if (pageElement.dataset.rendering === String(renderVersion)) {
+      pageElement.dataset.rendering = "";
+    }
+
+    if (pdfRenderTasks.get(pageNumber) === task) {
+      pdfRenderTasks.delete(pageNumber);
+    }
+
+    if (page) {
+      page.cleanup();
+    }
+  }
+}
+
+async function preparePdfPages(pdfDocument, loadId) {
+  const firstPage = await pdfDocument.getPage(1);
+  const firstViewport = firstPage.getViewport({ scale: 1 });
+  firstPage.cleanup();
+  pdfZoomScale = Math.min(
+    1,
+    Math.max(0.35, (pdfPageContainer.clientWidth - 40) / firstViewport.width)
+  );
+
+  for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber += 1) {
+    const page = await pdfDocument.getPage(pageNumber);
+
+    if (loadId !== pdfLoadId) {
+      return;
+    }
+
+    const viewport = page.getViewport({ scale: 1 });
+    page.cleanup();
+
+    const pageElement = document.createElement("div");
+    pageElement.className = "pdf-reader-page";
+    pageElement.dataset.pageNumber = String(pageNumber);
+    pageElement.dataset.pageWidth = String(viewport.width);
+    pageElement.dataset.pageHeight = String(viewport.height);
+    pageElement.setAttribute("aria-label", `Page ${pageNumber}`);
+    resizePdfPageElement(pageElement);
+    pdfPageElements.push(pageElement);
+    pdfPageContainer.appendChild(pageElement);
+  }
+
+  pdfZoomLevel.textContent = `${Math.round(pdfZoomScale * 100)}%`;
+  observePdfPages();
+}
+
+async function openPdfReader(url) {
+  clearPdfReader();
+  const loadId = pdfLoadId;
+
+  pdfReader.classList.remove("hidden");
+  pdfReaderStatus.textContent = "Loading PDF…";
+  pdfReaderStatus.classList.remove("hidden");
+
+  try {
+    const pdfjs = await loadPdfJs();
+
+    if (loadId !== pdfLoadId) {
+      return;
+    }
+
+    const loadingTask = pdfjs.getDocument(url);
+    const pdfDocument = await loadingTask.promise;
+
+    if (loadId !== pdfLoadId) {
+      await pdfDocument.destroy();
+      return;
+    }
+
+    activePdfDocument = pdfDocument;
+    pdfPageCount.textContent = String(pdfDocument.numPages);
+    pdfCurrentPage.max = String(pdfDocument.numPages);
+    await preparePdfPages(pdfDocument, loadId);
+
+    if (loadId === pdfLoadId) {
+      pdfReaderStatus.classList.add("hidden");
+    }
+  } catch (error) {
+    if (loadId === pdfLoadId) {
+      pdfReaderStatus.textContent = "Unable to load this PDF.";
+      pdfReaderStatus.classList.remove("hidden");
+      console.error("PDF loading failed", error);
+    }
+  }
+}
+
+function changePdfZoom(amount) {
+  if (!activePdfDocument) {
+    return;
+  }
+
+  const currentPageNumber = Number(pdfCurrentPage.value);
+  pdfZoomScale = Math.min(3, Math.max(0.35, pdfZoomScale + amount));
+  pdfRenderVersion += 1;
+  pdfRenderTasks.forEach((task) => task.cancel());
+  pdfRenderTasks.clear();
+
+  pdfPageElements.forEach(resizePdfPageElement);
+  pdfZoomLevel.textContent = `${Math.round(pdfZoomScale * 100)}%`;
+  observePdfPages();
+
+  const currentPage = pdfPageElements[currentPageNumber - 1];
+  if (currentPage) {
+    const pageOffset = currentPage.getBoundingClientRect().top
+      - pdfPageContainer.getBoundingClientRect().top;
+    pdfPageContainer.scrollTo({
+      top: pdfPageContainer.scrollTop + pageOffset,
+      behavior: "instant",
+    });
+  }
+
+  updatePdfPageFromScroll();
+}
+
+function jumpToPdfPage() {
+  const pageNumber = Number(pdfCurrentPage.value);
+  const pageElement = pdfPageElements[pageNumber - 1];
+
+  if (!Number.isInteger(pageNumber) || !pageElement) {
+    pdfCurrentPage.value = "1";
+    return;
+  }
+
+  const pageOffset = pageElement.getBoundingClientRect().top
+    - pdfPageContainer.getBoundingClientRect().top;
+  pdfPageContainer.scrollTo({
+    top: pdfPageContainer.scrollTop + pageOffset,
+    behavior: prefersReducedMotion ? "instant" : "smooth",
+  });
+}
+
+function updatePdfPageFromScroll() {
+  if (!pdfPageElements.length || document.activeElement === pdfCurrentPage) {
+    return;
+  }
+
+  const visibleLine = pdfPageContainer.getBoundingClientRect().top + 32;
+  const pageElement = pdfPageElements.find(
+    (element) => element.getBoundingClientRect().bottom > visibleLine
+  );
+
+  if (pageElement) {
+    pdfCurrentPage.value = pageElement.dataset.pageNumber;
+  }
+}
+
+function updateImageDetail() {
+  const isPdf = activeBrand.type === "pdf";
+  const title = isPdf ? activeBrand.name : getImageTitle(activeBrandImages[activeImageIndex]);
+
+  imageDetail.classList.toggle("pdf-reading-view", isPdf);
+  imageDetailImage.classList.remove("transparent-artwork", "dark-artwork-background");
+  imageDetailImage.classList.toggle("hidden", isPdf);
+  previousImage.classList.toggle("hidden", isPdf);
+  nextImage.classList.toggle("hidden", isPdf);
+
+  if (isPdf) {
+    imageDetailPdf.title = `${title} PDF`;
+    const pdfUrl = `images/${activeBrand.folder}/${encodeURIComponent(activeBrand.file)}`;
+
+    if (window.location.protocol === "file:") {
+      clearPdfReader();
+      pdfReader.classList.add("hidden");
+      imageDetailPdf.classList.remove("hidden");
+      imageDetailPdf.src = `${pdfUrl}#navpanes=0&view=FitH`;
+    } else {
+      imageDetailPdf.src = "about:blank";
+      imageDetailPdf.classList.add("hidden");
+      openPdfReader(pdfUrl);
+    }
+
+    imageDetailImage.removeAttribute("src");
+    imageDetailImage.alt = "";
+    imageDetailBrand.textContent = "PDF";
+    imageDetailDescription.textContent = `PDF document: ${title}.`;
+  } else {
+    const image = activeBrandImages[activeImageIndex];
+    clearPdfReader();
+    imageDetailPdf.src = "about:blank";
+    imageDetailPdf.classList.add("hidden");
+    pdfReader.classList.add("hidden");
+    imageDetailImage.loading = "eager";
+    imageDetailImage.fetchPriority = "high";
+    imageDetailImage.decoding = "async";
+    imageDetailImage.src = `images/${activeBrand.folder}/${encodeURIComponent(image)}`;
+    markTransparentArtwork(imageDetailImage, activeBrand.folder, image);
+    imageDetailImage.alt = `${activeBrand.name}: ${title}`;
+    imageDetailBrand.textContent = activeBrand.name;
+    imageDetailDescription.textContent = `An original portfolio design created for ${activeBrand.name}.`;
+  }
+
   imageDetailTitle.textContent = title;
-  imageDetailDescription.textContent = `An original portfolio design created for ${activeBrand.name}.`;
 }
 
 function openImageDetail(brand, images, index) {
@@ -505,14 +981,46 @@ function openImageDetail(brand, images, index) {
 }
 
 function navigateImageDetail(direction) {
+  if (activeBrand.type === "pdf") {
+    return;
+  }
+
   activeImageIndex = (activeImageIndex + direction + activeBrandImages.length) % activeBrandImages.length;
   updateImageDetail();
 }
 
+function clearPdfPreview() {
+  clearPdfReader();
+  imageDetailPdf.src = "about:blank";
+  imageDetailPdf.classList.add("hidden");
+  pdfReader.classList.add("hidden");
+}
+
 function openSocialProject() {
   mainView.classList.add("hidden");
+  imageView.classList.add("hidden");
+  brandingView.classList.add("hidden");
+  brandingAssetsView.classList.add("hidden");
   brandView.classList.remove("hidden");
   displayBrands();
+}
+
+function openBrandingsProject() {
+  mainView.classList.add("hidden");
+  brandView.classList.add("hidden");
+  imageView.classList.add("hidden");
+  brandingAssetsView.classList.add("hidden");
+  brandingView.classList.remove("hidden");
+  displayBrandingWorks();
+}
+
+function openBrandingAssetsProject() {
+  mainView.classList.add("hidden");
+  brandView.classList.add("hidden");
+  imageView.classList.add("hidden");
+  brandingView.classList.add("hidden");
+  brandingAssetsView.classList.remove("hidden");
+  displayBrandingAssets();
 }
 
 if (socialCard && mainView && brandView) {
@@ -521,6 +1029,26 @@ if (socialCard && mainView && brandView) {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       openSocialProject();
+    }
+  });
+}
+
+if (brandingsCard && mainView && brandingView) {
+  brandingsCard.addEventListener("click", openBrandingsProject);
+  brandingsCard.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openBrandingsProject();
+    }
+  });
+}
+
+if (brandingAssetsCard && mainView && brandingAssetsView) {
+  brandingAssetsCard.addEventListener("click", openBrandingAssetsProject);
+  brandingAssetsCard.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openBrandingAssetsProject();
     }
   });
 }
@@ -534,6 +1062,7 @@ function displayBrands() {
 
     card.type = "button";
     card.className = "brand-card";
+    card.dataset.brandFolder = brand.folder;
     card.style.animationDelay = `${index * 0.05}s`;
     card.innerHTML = `
             <img
@@ -548,6 +1077,7 @@ function displayBrands() {
                 <span class="brand-arrow"><i class="fa-solid fa-circle-arrow-right"></i></span>
             </span>
         `;
+    markTransparentArtwork(card.querySelector(".brand-logo"), brand.folder, brand.cover);
 
     card.addEventListener("click", () => {
       displayImages(brand);
@@ -557,10 +1087,98 @@ function displayBrands() {
   });
 }
 
+function displayBrandingWorks() {
+  brandingGrid.innerHTML = "";
+
+  brandingWorks.forEach((work, index) => {
+    const card = document.createElement("button");
+    const title = getImageTitle(work.image);
+    const thumbnail = document.createElement("img");
+    const caption = document.createElement("h3");
+
+    card.type = "button";
+    card.className = "image-card branding-work-card";
+    card.style.animationDelay = `${index * 0.05}s`;
+    card.setAttribute("aria-label", `View ${work.name} logo`);
+
+    thumbnail.src = `images/${work.folder}/${encodeURIComponent(work.image)}`;
+    markTransparentArtwork(thumbnail, work.folder, work.image);
+    thumbnail.alt = `${work.name} logo`;
+    thumbnail.loading = "lazy";
+    caption.textContent = work.name;
+
+    card.appendChild(thumbnail);
+    card.appendChild(caption);
+    card.addEventListener("click", () => openImageDetail(work, [work.image], 0));
+    brandingGrid.appendChild(card);
+  });
+
+  const firstBrandingCard = brandingGrid.querySelector(".image-card");
+  if (firstBrandingCard) {
+    firstBrandingCard.focus({ preventScroll: true });
+    firstBrandingCard.scrollIntoView({
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+      block: "center"
+    });
+  }
+}
+
+function displayBrandingAssets() {
+  brandingAssetsGrid.innerHTML = "";
+
+  brandingAssets.forEach((asset, index) => {
+    const isPdf = asset.type === "pdf";
+    const card = document.createElement("button");
+    const caption = document.createElement("h3");
+
+    card.type = "button";
+    card.className = `image-card branding-work-card${isPdf ? " branding-pdf-card" : ""}`;
+    card.style.animationDelay = `${index * 0.05}s`;
+    card.setAttribute(
+      "aria-label",
+      isPdf ? `View ${asset.name} PDF` : `View ${asset.name}`
+    );
+
+    if (isPdf) {
+      const cover = document.createElement("img");
+      cover.src = `images/${asset.folder}/pdf-covers/${encodeURIComponent(asset.cover)}`;
+      cover.alt = `Cover preview of ${asset.name}`;
+      cover.loading = "lazy";
+      card.appendChild(cover);
+    } else {
+      card.type = "button";
+
+      const thumbnail = document.createElement("img");
+      thumbnail.src = `images/${asset.folder}/${encodeURIComponent(asset.image)}`;
+      markTransparentArtwork(thumbnail, asset.folder, asset.image);
+      thumbnail.alt = `${asset.name} branding`;
+      thumbnail.loading = "lazy";
+      card.appendChild(thumbnail);
+    }
+
+    caption.textContent = asset.name;
+    card.appendChild(caption);
+    card.addEventListener("click", () => {
+      openImageDetail(asset, isPdf ? [] : [asset.image], 0);
+    });
+    brandingAssetsGrid.appendChild(card);
+  });
+
+  const firstBrandingAsset = brandingAssetsGrid.querySelector(".image-card");
+  if (firstBrandingAsset) {
+    firstBrandingAsset.focus({ preventScroll: true });
+    firstBrandingAsset.scrollIntoView({
+      behavior: prefersReducedMotion ? "instant" : "smooth",
+      block: "center"
+    });
+  }
+}
+
 // Display the artwork inside the selected brand
 function displayImages(brand) {
   brandView.classList.add("hidden");
   imageView.classList.remove("hidden");
+  selectedBrandFolder = brand.folder;
 
   brandTitle.textContent = brand.name;
   brandSubtitle.textContent = "SOCIAL MEDIA / " + brand.name.toUpperCase();
@@ -581,6 +1199,7 @@ function displayImages(brand) {
 
     const thumbnail = document.createElement("img");
     thumbnail.src = `${brandFolder}/${encodeURIComponent(image)}`;
+    markTransparentArtwork(thumbnail, brand.folder, image);
     thumbnail.alt = `${brand.name}: ${title}`;
     thumbnail.loading = "lazy";
 
@@ -603,14 +1222,30 @@ function displayImages(brand) {
   }
 }
 
+pdfZoomOut.addEventListener("click", () => changePdfZoom(-0.1));
+pdfZoomIn.addEventListener("click", () => changePdfZoom(0.1));
+pdfCurrentPage.addEventListener("change", jumpToPdfPage);
+pdfCurrentPage.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    jumpToPdfPage();
+    pdfCurrentPage.blur();
+  }
+});
+pdfPageContainer.addEventListener("scroll", updatePdfPageFromScroll, { passive: true });
+
 previousImage.addEventListener("click", () => navigateImageDetail(-1));
 nextImage.addEventListener("click", () => navigateImageDetail(1));
 
 closeImageDetail.addEventListener("click", () => {
+  clearPdfPreview();
   imageDetail.close();
 });
 
 imageDetail.addEventListener("keydown", (event) => {
+  if (activeBrand.type === "pdf") {
+    return;
+  }
+
   if (event.key === "ArrowLeft") {
     event.preventDefault();
     navigateImageDetail(-1);
@@ -627,6 +1262,8 @@ imageDetail.addEventListener("click", (event) => {
 });
 
 imageDetail.addEventListener("close", () => {
+  clearPdfPreview();
+
   window.requestAnimationFrame(() => {
     window.requestAnimationFrame(() => {
       window.scrollTo({
@@ -641,8 +1278,19 @@ imageDetail.addEventListener("close", () => {
 // Back to main project
 backToProjectsButtons.forEach((button) => {
   button.addEventListener("click", () => {
+    const galleryView = button.closest(".gallery-view");
+    const returnCard = galleryView === brandView
+      ? socialCard
+      : galleryView === brandingView
+        ? brandingsCard
+        : brandingAssetsCard;
+
     brandView.classList.add("hidden");
+    imageView.classList.add("hidden");
+    brandingView.classList.add("hidden");
+    brandingAssetsView.classList.add("hidden");
     mainView.classList.remove("hidden");
+    focusAndScroll(returnCard);
   });
 });
 
@@ -651,5 +1299,9 @@ backToBrandsButtons.forEach((button) => {
   button.addEventListener("click", () => {
     imageView.classList.add("hidden");
     brandView.classList.remove("hidden");
+
+    const selectedBrandCard = Array.from(brandGrid.querySelectorAll(".brand-card"))
+      .find((card) => card.dataset.brandFolder === selectedBrandFolder);
+    focusAndScroll(selectedBrandCard);
   });
 });

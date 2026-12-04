@@ -54,11 +54,8 @@
                 <div class="profile-info">
 
                     <h3>Jerin S.V</h3>
-                    <p class="small-label">
-                        <i class="fa fa-copyright" aria-hidden="true"></i>
-                        2018 Jerin. All Rights Reserved
-                    </p>
-                    <span>Creative product designer</span>
+                    
+                    <span>Creative designer</span>
                 </div>
             </div>
         </aside>
@@ -74,7 +71,8 @@
                             storytelling.
                         </h1>
                         <p class="hero-text">
-                            I create clear, consistent visuals that help brands connect with the people they want to reach.
+                            I create clear, consistent visuals that help brands connect with the people they want to
+                            reach.
                         </p>
 
                         <div class="hero-actions">
@@ -146,6 +144,12 @@
                             </li>
                         </ul>
                     </div>
+                    <a class="about-resume btn btn-secondary"
+                        href="./images/BannerImage/jerin%20Graphic%20design%20cv.pdf" target="_blank"
+                        rel="noopener noreferrer">
+                        <i class="fa-solid fa-angle-down fa-width-auto" style="color: rgb(255, 255, 255);"></i>
+                        View Resume
+                    </a>
                 </div>
             </section>
 
@@ -195,25 +199,49 @@
             <section id="work" class="projects-section section section-alt">
                 <div class="container">
                     <div class="section-heading">
-                        <!-- <p class="subtitle">PORTFOLIO</p> -->
+                        <p class="subtitle">PORTFOLIO</p>
                         <h2>My Projects</h2>
                     </div>
 
                     <div id="mainView" class="main-view">
                         <div class="project-card" id="socialCard" role="button" tabindex="0"
                             aria-label="Open social media design collection">
-                            <!-- <div class="project-number">01</div> -->
                             <div class="project-icon">✦</div>
                             <div class="project-info">
                                 <p class="project-category">DESIGN COLLECTION</p>
                                 <h2>Social Media</h2>
                                 <p>
-                                    Explore my social media designs, posts,
-                                    creative concepts and branding works.
+                                    Explore my social media designs, posts, and creative concepts.
                                 </p>
                             </div>
                             <div class="project-footer">
-                                <span>Posts and carousels made to stop the scroll and sell the product.</span>
+                                <span>Explore creative work from brands across different industries.</span>
+                                <span class="arrow"><i class="fa-solid fa-circle-arrow-right fa-wag fa-lg"></i></span>
+                            </div>
+                        </div>
+                        <div class="project-card" id="brandingsCard" role="button" tabindex="0"
+                            aria-label="Open brand identity gallery">
+                            <div class="project-icon">✦</div>
+                            <div class="project-info">
+                                <p class="project-category">NEW WAY &amp; THUMBNAIL DESIGN</p>
+                                <h2>Thumbnail</h2>
+                                <p>Explore selected brand identities and thumbnail designs.</p>
+                            </div>
+                            <div class="project-footer">
+                                <span>Selected visual identities and logo designs.</span>
+                                <span class="arrow"><i class="fa-solid fa-circle-arrow-right fa-wag fa-lg"></i></span>
+                            </div>
+                        </div>
+                        <div class="project-card" id="brandingAssetsCard" role="button" tabindex="0"
+                            aria-label="Open branding projects gallery">
+                            <div class="project-icon">✦</div>
+                            <div class="project-info">
+                                <p class="project-category">BRAND IDENTITY</p>
+                                <h2>Branding</h2>
+                                <p>Explore brand logos, identity designs, and brand books.</p>
+                            </div>
+                            <div class="project-footer">
+                                <span>Selected branding projects, including image and PDF work.</span>
                                 <span class="arrow"><i class="fa-solid fa-circle-arrow-right fa-wag fa-lg"></i></span>
                             </div>
                         </div>
@@ -251,6 +279,38 @@
                         </button>
                     </div>
 
+                    <div id="brandingView" class="gallery-view hidden">
+                        <button class="back-button back-to-projects" type="button">
+                            ← Back to Projects
+                        </button>
+                        <div class="gallery-heading">
+                            <p class="subtitle">NEW WAY &amp; THUMBNAIL DESIGN</p>
+                            <h2>Thumbnail</h2>
+                            <p>Selected logos and thumbnail designs.</p>
+                        </div>
+                        <div class="image-grid" id="brandingGrid"></div>
+                        <button class="back-button back-button-bottom back-to-projects" type="button"
+                            aria-label="Back to projects">
+                            <i class="fa-solid fa-circle-arrow-left fa-fade fa-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div id="brandingAssetsView" class="gallery-view hidden">
+                        <button class="back-button back-to-projects" type="button">
+                            ← Back to Projects
+                        </button>
+                        <div class="gallery-heading">
+                            <p class="subtitle">BRAND IDENTITY</p>
+                            <h2>Branding</h2>
+                            <p>Selected logo, identity, and brand book projects.</p>
+                        </div>
+                        <div class="image-grid" id="brandingAssetsGrid"></div>
+                        <button class="back-button back-button-bottom back-to-projects" type="button"
+                            aria-label="Back to projects">
+                            <i class="fa-solid fa-circle-arrow-left fa-fade fa-lg" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
                     <dialog class="image-detail" id="imageDetail" aria-labelledby="imageDetailTitle"
                         aria-describedby="imageDetailDescription">
                         <button class="image-detail-close" id="closeImageDetail" type="button"
@@ -260,12 +320,34 @@
                         <div class="image-detail-content">
                             <div class="image-detail-media">
                                 <img id="imageDetailImage" src="" alt="" />
-                                <button class="image-detail-nav image-detail-previous" id="previousImage"
-                                    type="button" aria-label="Previous image">
+                                <div id="pdfReader" class="pdf-reader hidden" role="region" aria-label="PDF reader">
+                                    <div class="pdf-reader-toolbar" role="toolbar" aria-label="PDF controls">
+                                        <div class="pdf-zoom-controls">
+                                            <button id="pdfZoomOut" type="button" aria-label="Zoom out">−</button>
+                                            <output id="pdfZoomLevel" aria-live="polite">100%</output>
+                                            <button id="pdfZoomIn" type="button" aria-label="Zoom in">+</button>
+                                        </div>
+                                        <label class="pdf-page-control">
+                                            <span>Page</span>
+                                            <input id="pdfCurrentPage" type="number" min="1" value="1"
+                                                aria-label="Current PDF page">
+                                            <span aria-hidden="true">/</span>
+                                            <span id="pdfPageCount">0</span>
+                                        </label>
+                                    </div>
+                                    <p class="pdf-reader-status" id="pdfReaderStatus" role="status"
+                                        aria-live="polite">Loading PDF…</p>
+                                    <div class="pdf-page-container" id="pdfPageContainer" tabindex="0"
+                                        aria-label="Scrollable PDF pages"></div>
+                                </div>
+                                <iframe id="imageDetailPdf" class="image-detail-pdf hidden"
+                                    title="PDF preview"></iframe>
+                                <button class="image-detail-nav image-detail-previous" id="previousImage" type="button"
+                                    aria-label="Previous image">
                                     <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
                                 </button>
-                                <button class="image-detail-nav image-detail-next" id="nextImage"
-                                    type="button" aria-label="Next image">
+                                <button class="image-detail-nav image-detail-next" id="nextImage" type="button"
+                                    aria-label="Next image">
                                     <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                                 </button>
                             </div>
@@ -298,8 +380,9 @@
                         <article class="timeline-item">
                             <span class="timeline-year">2021 - 2023</span>
                             <div class="timeline-content">
-                                <h3>UI/UX Designer</h3>
-                                <p>Worked on product experiences, visual storytelling, and front-end collaboration.</p>
+                                <h3>Video Editor</h3>
+                                <p>Created engaging visual content through video editing, motion graphics, and creative
+                                    storytelling.</p>
                             </div>
                         </article>
 
