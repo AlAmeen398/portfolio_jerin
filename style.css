@@ -474,6 +474,18 @@ main {
   max-width: 850px;
 }
 
+.about-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 14px;
+}
+
+.about-heading-row .eyebrow {
+  margin-bottom: 0;
+}
+
 .software-tools-section {
   margin-top: 36px;
 }
@@ -487,8 +499,6 @@ main {
 
 .resume-action {
   display: flex;
-  grid-column: 2;
-  grid-row: 1;
   justify-content: flex-end;
 }
 
@@ -1444,12 +1454,6 @@ main {
 
   .about-tools-row {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .resume-action {
-    grid-column: 1;
-    grid-row: 1;
-    justify-content: flex-start;
   }
 
   .software-tools-section {
