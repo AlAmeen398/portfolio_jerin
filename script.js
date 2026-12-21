@@ -503,8 +503,7 @@ const brandFiles = {
 };
 
 const brandingWorks = [
-  { name: "Emerald Isle Resort", folder: "emeraldIsleResort", image: "emerald logo.png" },
-  { name: "Veeto", folder: "veeto", image: "veeto logo.png" },
+  
   ...[
     "Does Stock Market Guarantee Profit  inkomax thumbnail.png",
     "Inkomax  Stop guessing which prop firm to choose!   thumb_.png",
