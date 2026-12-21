@@ -585,6 +585,13 @@ main {
   border-color: rgba(142, 240, 212, 0.35);
   background: rgba(255, 255, 255, 0.055);
 }
+.resume-icon{
+  
+}
+.resume-icon i {
+  color: var(--accent);
+  font-size:1.3rem;
+}
 
 .icon-wrap {
   display: grid;
